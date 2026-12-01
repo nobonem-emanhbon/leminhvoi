@@ -1,0 +1,14 @@
+{
+  "name": "cv-le-minh-da-voi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trang Web CV hoàn chỉnh cho ứng viên Lê Minh Da Voi — Chủ đề Rừng núi Tây Nguyên & Đàn Voi (Tailwind CSS v4)",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/cli": "^4.1.0"
+  }
+}

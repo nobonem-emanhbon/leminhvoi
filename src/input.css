@@ -1,0 +1,545 @@
+@import "tailwindcss";
+
+@theme {
+  /* === Inferno Obsidian & Charred Mahogany Surfaces (Matched to Photo) === */
+  --color-obsidian-950: oklch(0.115 0.016 42);
+  --color-obsidian-900: oklch(0.155 0.022 44);
+  --color-obsidian-800: oklch(0.205 0.028 45);
+  --color-obsidian-700: oklch(0.265 0.032 46);
+  --color-obsidian-600: oklch(0.340 0.030 48);
+
+  /* === Blazing Fire Spectrum (Solar Gold -> Inferno Orange -> Deep Ember) === */
+  --color-flame-100: oklch(0.96 0.065 92);
+  --color-flame-200: oklch(0.91 0.130 84);
+  --color-flame-300: oklch(0.84 0.172 74);
+  --color-flame-400: oklch(0.76 0.190 62);
+  --color-flame-500: oklch(0.67 0.205 46);
+  --color-flame-600: oklch(0.57 0.195 36);
+  --color-flame-700: oklch(0.46 0.165 30);
+  --color-flame-900: oklch(0.28 0.095 30);
+
+  /* === High-Voltage Electric Lightning Spectrum (White-Cyan -> Neon Blue -> Plasma) === */
+  --color-volt-100: oklch(0.96 0.045 220);
+  --color-volt-200: oklch(0.88 0.110 226);
+  --color-volt-300: oklch(0.79 0.155 234);
+  --color-volt-400: oklch(0.70 0.185 242);
+  --color-volt-500: oklch(0.60 0.210 252);
+  --color-volt-600: oklch(0.50 0.205 260);
+  --color-volt-900: oklch(0.25 0.095 258);
+
+  /* === High-Contrast Warm Ivory & Ash Text === */
+  --color-ash-50:  oklch(0.975 0.014 82);
+  --color-ash-100: oklch(0.925 0.020 76);
+  --color-ash-200: oklch(0.835 0.024 68);
+  --color-ash-300: oklch(0.710 0.024 62);
+  --color-ash-400: oklch(0.580 0.020 56);
+
+  /* === Weathered Volcanic Elephant Hide === */
+  --color-hide-900: oklch(0.19 0.014 245);
+  --color-hide-800: oklch(0.27 0.016 245);
+  --color-hide-700: oklch(0.36 0.016 242);
+  --color-hide-600: oklch(0.47 0.015 240);
+  --color-hide-500: oklch(0.58 0.014 238);
+
+  /* Typography Stack (Full Vietnamese Diacritics + System Fallbacks) */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Molten Fire & Electric Glow Elevations */
+  --shadow-inferno: 0 10px 30px -10px oklch(0.65 0.21 44 / 0.22), 0 2px 10px -2px oklch(0.05 0.01 40 / 0.75);
+  --shadow-inferno-hover: 0 22px 48px -12px oklch(0.67 0.21 44 / 0.36), 0 0 24px -4px oklch(0.76 0.19 62 / 0.28);
+  --shadow-volt: 0 10px 30px -10px oklch(0.62 0.21 250 / 0.25), 0 2px 10px -2px oklch(0.05 0.01 250 / 0.75);
+  --shadow-volt-hover: 0 22px 48px -12px oklch(0.66 0.21 246 / 0.42), 0 0 26px -4px oklch(0.76 0.17 236 / 0.34);
+}
+
+/* === Base Document — Volcanic Storm & Ember Atmosphere === */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-obsidian-950);
+    color: var(--color-ash-50);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    position: relative;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: var(--color-obsidian-950);
+    background-image:
+      radial-gradient(circle at 10% 14%, oklch(0.64 0.20 44 / 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 90% 18%, oklch(0.58 0.20 250 / 0.20) 0%, transparent 40%),
+      radial-gradient(circle at 82% 56%, oklch(0.64 0.20 44 / 0.16) 0%, transparent 44%),
+      radial-gradient(circle at 16% 74%, oklch(0.60 0.20 248 / 0.18) 0%, transparent 44%),
+      radial-gradient(ellipse at 50% 100%, oklch(0.58 0.21 38 / 0.26) 0%, transparent 55%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    background-color: oklch(0.70 0.185 242 / 0.35);
+    color: var(--color-ash-50);
+  }
+}
+
+/* ==========================================================================
+   PURE CSS KEYFRAMES — FIRE, LIGHTNING & FIERCE ELEPHANTS (GPU 60fps ONLY)
+   ========================================================================== */
+
+/* 1. Roaring Fire Flicker & Dancing Flame Tongues */
+@keyframes flame-flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1) skewX(-1.5deg); opacity: 0.90; }
+  22%      { transform: scaleY(1.09) scaleX(0.96) skewX(2deg); opacity: 1; }
+  48%      { transform: scaleY(0.94) scaleX(1.04) skewX(-2.5deg); opacity: 0.86; }
+  74%      { transform: scaleY(1.07) scaleX(0.97) skewX(1.5deg); opacity: 0.98; }
+}
+
+@keyframes flame-dance {
+  0%, 100% { transform: translate3d(0, 0, 0) scaleY(1) rotate(-2deg); opacity: 0.85; }
+  30%      { transform: translate3d(2px, -4px, 0) scaleY(1.12) rotate(2.5deg); opacity: 1; }
+  62%      { transform: translate3d(-2px, -1px, 0) scaleY(0.93) rotate(-3deg); opacity: 0.78; }
+}
+
+@keyframes fire-aura-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.82; }
+  50%      { transform: scale(1.06) rotate(3deg); opacity: 1; }
+}
+
+/* 2. High-Voltage Electric Blue Lightning Strikes & Crackling Arcs */
+@keyframes lightning-strike-a {
+  0%, 66%, 72%, 75%, 100% { opacity: 0.08; transform: translate3d(0, 0, 0) scale(0.98); }
+  68%                     { opacity: 1; transform: translate3d(0, 0, 0) scale(1.03); }
+  70%                     { opacity: 0.35; transform: translate3d(1px, 0, 0) scale(1); }
+  73%                     { opacity: 0.95; transform: translate3d(-1px, 0, 0) scale(1.02); }
+}
+
+@keyframes lightning-strike-b {
+  0%, 42%, 48%, 52%, 100% { opacity: 0.06; transform: translate3d(0, 0, 0) scale(0.98); }
+  44%                     { opacity: 0.98; transform: translate3d(-1px, 0, 0) scale(1.04); }
+  46%                     { opacity: 0.25; transform: translate3d(0, 0, 0) scale(1); }
+  50%                     { opacity: 0.92; transform: translate3d(1px, 0, 0) scale(1.02); }
+}
+
+@keyframes lightning-arc-crackle {
+  0%, 100% { opacity: 0.78; transform: translate3d(0, 0, 0) scale(1); }
+  18%      { opacity: 1; transform: translate3d(2px, -1px, 0) scale(1.04); }
+  34%      { opacity: 0.45; transform: translate3d(-1px, 1px, 0) scale(0.98); }
+  52%      { opacity: 1; transform: translate3d(1px, 0, 0) scale(1.05); }
+  76%      { opacity: 0.62; transform: translate3d(-2px, -1px, 0) scale(0.99); }
+}
+
+@keyframes sky-flash-glow {
+  0%, 65%, 76%, 100% { opacity: 0; }
+  68%                { opacity: 0.24; }
+  73%                { opacity: 0.16; }
+}
+
+/* 3. Rising Glowing Fire Embers Across the Entire Page */
+@keyframes ember-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  55% {
+    transform: translate3d(var(--ember-drift, 26px), -48vh, 0) scale(1.1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(var(--ember-drift, 26px) * -0.7), -102vh, 0) scale(0.35);
+    opacity: 0;
+  }
+}
+
+/* 4. Swaying Scorched Highland Pines */
+@keyframes canopy-sway-a {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50%      { transform: rotate(3.1deg); }
+}
+@keyframes canopy-sway-b {
+  0%, 100% { transform: rotate(2.3deg); }
+  50%      { transform: rotate(-3.2deg); }
+}
+
+/* 5. Fierce Charging Elephant Herd & Stride */
+@keyframes herd-march-hero {
+  0%   { transform: translate3d(-28%, 0, 0); }
+  100% { transform: translate3d(108%, 0, 0); }
+}
+
+@keyframes herd-march-divider {
+  0%   { transform: translate3d(-32%, 0, 0); }
+  100% { transform: translate3d(112%, 0, 0); }
+}
+
+@keyframes elephant-step-bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  22%      { transform: translate3d(1px, -3.5px, 0) rotate(-2.2deg); }
+  48%      { transform: translate3d(0, 1px, 0) rotate(1.1deg); }
+  74%      { transform: translate3d(1px, -2.5px, 0) rotate(-1.4deg); }
+}
+
+@keyframes ear-threat-flare {
+  0%, 62%, 100% { transform: rotate(0deg) scaleX(1); }
+  72%           { transform: rotate(-14deg) scaleX(1.06); }
+  80%           { transform: rotate(4deg) scaleX(0.98); }
+  89%           { transform: rotate(-10deg) scaleX(1.04); }
+}
+
+@keyframes ear-threat-flare-right {
+  0%, 62%, 100% { transform: rotate(0deg) scaleX(1); }
+  72%           { transform: rotate(14deg) scaleX(1.06); }
+  80%           { transform: rotate(-4deg) scaleX(0.98); }
+  89%           { transform: rotate(10deg) scaleX(1.04); }
+}
+
+@keyframes ear-hover-flare {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  35%      { transform: rotate(-18deg) scale(1.08); }
+  70%      { transform: rotate(5deg) scale(1); }
+}
+
+@keyframes ear-hover-flare-right {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  35%      { transform: rotate(18deg) scale(1.08); }
+  70%      { transform: rotate(-5deg) scale(1); }
+}
+
+@keyframes trunk-trumpet-sway {
+  0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+  30%      { transform: rotate(-9deg) translate3d(0, -1.5px, 0); }
+  65%      { transform: rotate(6deg) translate3d(0, 0.5px, 0); }
+}
+
+@keyframes fierce-eye-glint {
+  0%, 100% { opacity: 0.82; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.22); }
+}
+
+@keyframes seal-settle {
+  0%   { transform: rotate(-6deg) scale(1); }
+  45%  { transform: rotate(-1deg) scale(1.07); }
+  100% { transform: rotate(-6deg) scale(1); }
+}
+
+/* === Animation Utility Classes === */
+.flame-flicker {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flame-flicker 1.9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.flame-flicker-slow {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flame-dance 2.7s ease-in-out -0.9s infinite;
+  will-change: transform, opacity;
+}
+.flame-flicker-fast {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flame-flicker 1.35s ease-in-out -0.4s infinite;
+  will-change: transform, opacity;
+}
+.fire-aura-pulse {
+  transform-origin: center;
+  animation: fire-aura-pulse 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.lightning-bolt-a {
+  animation: lightning-strike-a 4.8s linear -0.6s infinite;
+  will-change: transform, opacity;
+}
+.lightning-bolt-b {
+  animation: lightning-strike-b 6.2s linear -2.1s infinite;
+  will-change: transform, opacity;
+}
+.lightning-bolt-c {
+  animation: lightning-strike-a 5.5s linear -3.4s infinite;
+  will-change: transform, opacity;
+}
+.lightning-arc {
+  animation: lightning-arc-crackle 1.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.lightning-arc-delayed {
+  animation: lightning-arc-crackle 2.1s ease-in-out -0.85s infinite;
+  will-change: transform, opacity;
+}
+.sky-flash {
+  animation: sky-flash-glow 4.8s linear -0.6s infinite;
+  will-change: opacity;
+}
+
+.ember-particle {
+  position: absolute;
+  bottom: -16px;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: ember-rise var(--ember-dur, 9s) linear var(--ember-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Surge effect when clicking avatar or footer elephant */
+.thunder-surge {
+  animation: lightning-arc-crackle 0.28s ease-in-out 3 !important;
+}
+
+.canopy-sway-1 {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: canopy-sway-a 5.2s ease-in-out -1.1s infinite;
+  will-change: transform;
+}
+.canopy-sway-2 {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: canopy-sway-b 6.4s ease-in-out -3.4s infinite;
+  will-change: transform;
+}
+.canopy-sway-3 {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: canopy-sway-a 4.9s ease-in-out -0.6s infinite;
+  will-change: transform;
+}
+
+.herd-march-hero {
+  animation: herd-march-hero 24s linear infinite;
+  will-change: transform;
+}
+.herd-march-divider {
+  animation: herd-march-divider 19s linear infinite;
+  will-change: transform;
+}
+
+.elephant-step {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: elephant-step-bob 0.94s ease-in-out infinite;
+  will-change: transform;
+}
+.step-delay-1 { animation-delay: -0.12s; animation-duration: 1.04s; }
+.step-delay-2 { animation-delay: -0.46s; animation-duration: 0.95s; }
+.step-delay-3 { animation-delay: -0.78s; animation-duration: 0.90s; }
+.step-delay-4 { animation-delay: -0.28s; animation-duration: 0.84s; }
+.step-delay-5 { animation-delay: -0.64s; animation-duration: 0.80s; }
+
+/* Standing & Looming Fierce Elephant Sub-parts */
+.svg-ear {
+  transform-box: fill-box;
+  transform-origin: 88% 45%;
+  animation: ear-threat-flare 4.6s ease-in-out infinite;
+  transition: transform 220ms ease-out;
+}
+.svg-ear-right {
+  transform-box: fill-box;
+  transform-origin: 12% 45%;
+  animation: ear-threat-flare-right 4.6s ease-in-out -0.4s infinite;
+  transition: transform 220ms ease-out;
+}
+.svg-trunk {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: trunk-trumpet-sway 4.0s ease-in-out -1.2s infinite;
+  transition: transform 220ms ease-out;
+}
+.fierce-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fierce-eye-glint 2.1s ease-in-out infinite;
+}
+
+.elephant-interactive:hover .svg-ear,
+.commitment-wrap:hover .svg-ear {
+  animation: ear-hover-flare 0.55s ease-in-out 2;
+}
+.elephant-interactive:hover .svg-ear-right,
+.commitment-wrap:hover .svg-ear-right {
+  animation: ear-hover-flare-right 0.55s ease-in-out 2;
+}
+.elephant-interactive:hover .svg-trunk,
+.commitment-wrap:hover .svg-trunk {
+  animation: trunk-trumpet-sway 0.85s ease-in-out infinite;
+}
+
+.bullet-elephant {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.experience-bullet:hover .bullet-elephant {
+  transform: translate3d(3px, -2px, 0) rotate(-7deg);
+}
+
+/* === Scroll Reveal & Corner Looming Fierce Elephants (IntersectionObserver) === */
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.peek-elephant-tr {
+  opacity: 0;
+  transform: translate3d(-16px, 34px, 0) rotate(-10deg) scale(0.86);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+  will-change: transform, opacity;
+}
+.peek-elephant-tr.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+
+.peek-elephant-tl {
+  opacity: 0;
+  transform: translate3d(16px, 34px, 0) rotate(10deg) scale(0.86);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+  will-change: transform, opacity;
+}
+.peek-elephant-tl.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+
+/* Skill Track Animated Fill (pure scaleX transform) */
+.skill-bar-fill {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.skill-bar-track.is-visible .skill-bar-fill {
+  transform: scaleX(var(--skill-ratio, 0.85));
+}
+
+/* Card Elevations (Fire & Volt Editions) */
+.commitment-card-fire {
+  box-shadow: var(--shadow-inferno);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease-out,
+    border-color 200ms ease-out;
+}
+.commitment-card-fire:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: var(--shadow-inferno-hover);
+}
+
+.commitment-card-volt {
+  box-shadow: var(--shadow-volt);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease-out,
+    border-color 200ms ease-out;
+}
+.commitment-card-volt:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: var(--shadow-volt-hover);
+}
+
+.commitment-wrap:hover .wax-seal-badge {
+  animation: seal-settle 0.65s ease-in-out;
+}
+
+.commitment-editable[contenteditable="true"] {
+  outline: 2px dashed var(--color-flame-400);
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+  background-color: oklch(0.22 0.04 45 / 0.85);
+}
+
+.cv-card {
+  box-shadow: 0 8px 24px -10px oklch(0.05 0.01 40 / 0.72);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease-out,
+    border-color 200ms ease-out;
+}
+.cv-card:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 18px 36px -12px oklch(0.65 0.20 44 / 0.25), 0 0 16px -4px oklch(0.66 0.20 245 / 0.20);
+}
+
+/* Pause Continuous Animations When Off-Screen */
+.offscreen-paused,
+.offscreen-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Manual Calm Mode & Accessibility: prefers-reduced-motion */
+html.motion-paused *,
+html.motion-paused *::before,
+html.motion-paused *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ember-particle,
+  .sky-flash {
+    display: none !important;
+  }
+  .reveal-up,
+  .peek-elephant-tr,
+  .peek-elephant-tl {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .skill-bar-fill {
+    transform: scaleX(var(--skill-ratio, 0.85)) !important;
+  }
+}
+
+/* === Clean Print / Export PDF Support === */
+@media print {
+  header,
+  .no-print,
+  .ambient-storm-layer {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .reveal-up,
+  .peek-elephant-tr,
+  .peek-elephant-tl {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .skill-bar-fill {
+    transform: scaleX(var(--skill-ratio, 0.85)) !important;
+  }
+  .commitment-card-fire,
+  .commitment-card-volt,
+  .cv-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
